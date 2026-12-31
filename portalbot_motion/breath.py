@@ -20,7 +20,7 @@ class Construction(LifecycleNode):
 
         self.topic_qos_profile = QoSProfile(depth=10)
         self.wing_publisher = self.create_lifecycle_publihser(Float32, '/xl330/command', self.topic_qos_profile)
-        self.wing_subscirber = self.create_subscription(String, '/wing_motion', self.construction_motor_state_callback, self.topic_qos_profile)
+        self.wing_subscirber = self.create_subscription(String, '/wing_motion', self.breath_motion, self.topic_qos_profile)
         
         self.get_logger().info('Configuring Complete')
         return TransitionCallbackReturn.SUCCESS
@@ -62,6 +62,11 @@ class Construction(LifecycleNode):
         cv2.destroyAllWindows()
         self.get_logger().info('Shutdowning Complete')
         return super().on_shutdown(state)
+
+    def breath_motion(self, msg):
+        motion = msg.data()
+        if motion == "breath":
+            
 
 def main(args=None):
     rclpy.init(args=args)
